@@ -15,5 +15,4 @@ server4test:
       - test/test-fixtures.js
       - test/test-interval.js
       - test/test-pg-oids.js
-      - test/test-xlsx-now.js
-      - test/test-from-excel-cell.js
+      - test/test-excel-cells.js
