@@ -20,6 +20,10 @@ function toYmdHmsM(datetime){
     return datetime.toYmdHmsM();
 }
 
+function compareTexts(a, b){
+    return a.localeCompare(b);
+}
+
 // cell is what xlsx-now gives for a cell read with datesAs:'serial' and the fields v and w
 // opts: {typeName, cell, expected, show?, warning?} for a cell that has a value
 //    or {typeName, cell, error, message?} for a cell that has none
@@ -203,9 +207,9 @@ describe("fromXlsxNowCell", function(){
             discrepances.showAndThrow(TypeStore.findingsHaveErrors(findings), false);
         });
         it('have a description of every code in every language', function(){
-            var codes = Object.keys(TypeStore.findingDefs).sort();
-            discrepances.showAndThrow(Object.keys(TypeStore.i18n.messages.es.findings).sort(), codes);
-            discrepances.showAndThrow(Object.keys(TypeStore.i18n.messages.en.findings).sort(), codes);
+            var codes = Object.keys(TypeStore.findingDefs).sort(compareTexts);
+            discrepances.showAndThrow(Object.keys(TypeStore.i18n.messages.es.findings).sort(compareTexts), codes);
+            discrepances.showAndThrow(Object.keys(TypeStore.i18n.messages.en.findings).sort(compareTexts), codes);
         });
     });
 });
