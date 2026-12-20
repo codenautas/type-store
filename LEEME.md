@@ -104,6 +104,7 @@ isValidLocalString(s)   |               |indica si un texto humano es válido
 toExcelValue(v)         |toPlainString  |
 toExcelType(v)          |*s*            |el caracter que indica el tipo de la celda
 fromExcelCell(cell)     |               |interpreta una celda de excel
+fromXlsxNowCell(cell, findings, address)|  |interpreta una celda leída con xlsx-now (con `datesAs:'serial'` y los campos `v` y `w`); si recibe `findings` (un objeto que empieza vacío) junta ahí, por código, lo que el usuario debería saber: la cantidad, los primeros casos (`TypeStore.options.maxFindingCases`, por defecto 1) y, en algunos códigos, los textos distintos (`maxFindingValues`, por defecto 20); `address` es la ubicación de la celda (`Hoja1!A1`) para esos casos. `TypeStore.findingDefs` dice de cada código si es un error o una advertencia, y `TypeStore.messages.findings` tiene su descripción. Con `findings`, una celda que no se puede interpretar se junta como error y devuelve `null`; sin `findings`, lanza el error. `TypeStore.findingsHaveErrors(findings)` dice si hubo algún error
 
 ```sql
 select *

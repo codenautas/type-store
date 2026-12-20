@@ -46,6 +46,32 @@ TypeStore.i18n.messages.en={
         false:'no',
         null:''
     },
+    findings:{
+        'text-from-number':'a text was expected and what a number shows was used',
+        'text-from-boolean':'a text was expected and what a boolean shows was used',
+        'number-from-text':'a number was expected and a text with digits was used',
+        'number-from-text-with-dot':'a number was expected and a text with "." as decimal separator was used',
+        'number-from-text-with-comma':'a number was expected and a text with "," as decimal separator was used',
+        'number-not-understood':'a number was expected and the text is not a number',
+        'number-invalid':'a number was expected and the value is not valid for the type of the field',
+        'boolean-true-from-text':'values taken as true',
+        'boolean-false-from-text':'values taken as false',
+        'boolean-not-understood':'a yes or a no was expected and these values are not known',
+        'date-from-iso-text':'a date was expected and a text with an ISO date (yyyy-mm-dd) was used',
+        'date-from-dmy-text':'a date was expected and a text with a dd/mm/yyyy date was used',
+        'date-from-mdy-text':'a date was expected and a text with a mm/dd/yyyy date was used',
+        'date-from-text-with-serial':'a date was expected and a text with the serial number of a date was used',
+        'date-invalid':'a date was expected and the text is not a date',
+        'interval-from-text':'an interval was expected and a text was used',
+        'interval-not-understood':'an interval was expected and the text is not an interval',
+        'interval-invalid':'an interval was expected and the value is not valid',
+        'timestamp-from-text':'a date with its time was expected and a text was used',
+        'timestamp-invalid':'a date with its time was expected and the text is not one',
+        'time-from-text':'a time was expected and a text was used',
+        'time-from-date-with-time':'a time was expected and only the time of a date with its time was used',
+        'time-invalid':'a time was expected and the value is not a time',
+        'value-invalid':'the value is not valid for the type of the field'
+    },
 };
 
 TypeStore.i18n.messages.es={
@@ -53,6 +79,32 @@ TypeStore.i18n.messages.es={
         true:'sí',
         false:'no',
         null:''
+    },
+    findings:{
+        'text-from-number':'se esperaba un texto y se usó lo que muestra un número',
+        'text-from-boolean':'se esperaba un texto y se usó lo que muestra un valor lógico',
+        'number-from-text':'se esperaba un número y se usó un texto con dígitos',
+        'number-from-text-with-dot':'se esperaba un número y se usó un texto con "." como separador decimal',
+        'number-from-text-with-comma':'se esperaba un número y se usó un texto con "," como separador decimal',
+        'number-not-understood':'se esperaba un número y el texto no es un número',
+        'number-invalid':'se esperaba un número y el valor no es válido para el tipo del campo',
+        'boolean-true-from-text':'valores considerados verdaderos',
+        'boolean-false-from-text':'valores considerados falsos',
+        'boolean-not-understood':'se esperaba un sí o un no y estos valores no son conocidos',
+        'date-from-iso-text':'se esperaba una fecha y se usó un texto con una fecha ISO (aaaa-mm-dd)',
+        'date-from-dmy-text':'se esperaba una fecha y se usó un texto con una fecha dd/mm/aaaa',
+        'date-from-mdy-text':'se esperaba una fecha y se usó un texto con una fecha mm/dd/aaaa',
+        'date-from-text-with-serial':'se esperaba una fecha y se usó un texto con el número de serie de una fecha',
+        'date-invalid':'se esperaba una fecha y el texto no es una fecha',
+        'interval-from-text':'se esperaba un intervalo y se usó un texto',
+        'interval-not-understood':'se esperaba un intervalo y el texto no es un intervalo',
+        'interval-invalid':'se esperaba un intervalo y el valor no es válido',
+        'timestamp-from-text':'se esperaba una fecha con hora y se usó un texto',
+        'timestamp-invalid':'se esperaba una fecha con hora y el texto no lo es',
+        'time-from-text':'se esperaba una hora y se usó un texto',
+        'time-from-date-with-time':'se esperaba una hora y se usó solo la hora de una fecha con hora',
+        'time-invalid':'se esperaba una hora y el valor no es una hora',
+        'value-invalid':'el valor no es válido para el tipo del campo'
     },
 };
 
@@ -156,6 +208,135 @@ TypeBase.prototype.toExcelType=function toExcelType(typedValue){
 TypeBase.prototype.fromExcelCell=function fromExcelCell(cell){
     return this.fromString(cell.w);
 };
+TypeStore.findingDefs={
+    'text-from-number':{isError:false},
+    'text-from-boolean':{isError:false},
+    'number-from-text':{isError:false},
+    'number-from-text-with-dot':{isError:false},
+    'number-from-text-with-comma':{isError:false},
+    'number-not-understood':{isError:true},
+    'number-invalid':{isError:true},
+    'boolean-true-from-text':{isError:false, collectValues:true},
+    'boolean-false-from-text':{isError:false, collectValues:true},
+    'boolean-not-understood':{isError:true, collectValues:true},
+    'date-from-iso-text':{isError:false},
+    'date-from-dmy-text':{isError:false},
+    'date-from-mdy-text':{isError:false},
+    'date-from-text-with-serial':{isError:false},
+    'date-invalid':{isError:true},
+    'interval-from-text':{isError:false},
+    'interval-not-understood':{isError:true},
+    'interval-invalid':{isError:true},
+    'timestamp-from-text':{isError:false},
+    'timestamp-invalid':{isError:true},
+    'time-from-text':{isError:false},
+    'time-from-date-with-time':{isError:false},
+    'time-invalid':{isError:true},
+    'value-invalid':{isError:true}
+};
+TypeStore.options.maxFindingCases=1;
+TypeStore.options.maxFindingValues=20;
+TypeStore.options.booleanTexts={
+    true:['sí','si','s','y','yes','true','t','verdadero','v','1','-1','da','да','ano','oui','sim','ja','evet'],
+    false:['no','n','false','f','falso','0','2','non','nein','nao','não','net','нет','nee','nie']
+};
+/**
+ * @typedef {{v:string|number|boolean|null, w:string}} XlsxNowCell
+ * @typedef {{cell:XlsxNowCell, address?:string, message?:string}} FindingCase
+ * @typedef {{count:number, cases:FindingCase[], values?:string[]}} Finding
+ * @typedef {keyof typeof TypeStore.findingDefs} FindingCode
+ * @typedef {Partial<Record<FindingCode, Finding>>} Findings
+ */
+
+/**
+ * @param {Findings|null|undefined} findings
+ * @param {FindingCode} code
+ * @param {XlsxNowCell} cell
+ * @param {string} [address]
+ * @param {string} [message]
+ */
+function addFinding(findings, code, cell, address, message){
+    if(findings == null){
+        return;
+    }
+    var collectValues = TypeStore.findingDefs[code].collectValues;
+    if(!findings[code]){
+        findings[code]={count:0, cases:[]};
+        if(collectValues){
+            findings[code].values=[];
+        }
+    }
+    var finding = findings[code];
+    finding.count++;
+    if(finding.cases.length<TypeStore.options.maxFindingCases){
+        var findingCase = {cell:cell, address:address};
+        if(message != null){
+            findingCase.message = message;
+        }
+        finding.cases.push(findingCase);
+    }
+    if(collectValues){
+        var text = cell.w.trim();
+        if(finding.values.length<TypeStore.options.maxFindingValues && !finding.values.includes(text)){
+            finding.values.push(text);
+        }
+    }
+}
+function findingError(code, cell){
+    var err = new TypeError('type-store: '+TypeStore.messages.findings[code]+': '+cell.w);
+    err.findingCode = code;
+    return err;
+}
+TypeStore.findingsHaveErrors=function findingsHaveErrors(findings){
+    return Object.keys(findings).some(function(code){
+        return TypeStore.findingDefs[code].isError;
+    });
+};
+function numberFromTextWarningCode(text){ // eslint-disable-line unicorn/consistent-function-scoping
+    if(text.includes(',')){
+        return 'number-from-text-with-comma';
+    }
+    if(text.includes('.')){
+        return 'number-from-text-with-dot';
+    }
+    return 'number-from-text';
+}
+/**
+ * With findings, a cell that has no value is collected as an error and gives null; without findings, it throws.
+ * @param {XlsxNowCell} cell
+ * @param {Findings|null} [findings]
+ * @param {string} [address]
+ */
+TypeBase.prototype.fromXlsxNowCell=function fromXlsxNowCell(cell, findings, address){
+    if(findings == null){
+        return this.convertXlsxNowCell(cell, findings, address);
+    }
+    try{
+        return this.convertXlsxNowCell(cell, findings, address);
+    }catch(err){
+        if(err.findingCode){
+            addFinding(findings, err.findingCode, cell, address);
+        }else{
+            addFinding(findings, this.xlsxNowInvalidCode, cell, address, err.message);
+        }
+        return null;
+    }
+};
+/** @type {FindingCode} */
+TypeBase.prototype.xlsxNowInvalidCode='value-invalid';
+/**
+ * @param {XlsxNowCell} cell
+ * @param {Findings|null} [findings]
+ * @param {string} [address]
+ * @throws {TypeError} when the cell has no value
+ */
+TypeBase.prototype.convertXlsxNowCell=function convertXlsxNowCell(cell, findings, address){
+    var value = this.fromString(cell.w);
+    if(typeof cell.v === 'number' || typeof cell.v === 'boolean'){
+        addFinding(findings, 'text-from-'+typeof cell.v, cell, address);
+    }
+    return value;
+};
 TypeBase.prototype.toPlainJson=function toPlainJson(typedValue){
     return this.toPlainString(typedValue);
 };
@@ -242,6 +423,24 @@ TypeStore.type.boolean.prototype.toLocalString=function toLocalString(typedValue
 };
 TypeStore.type.boolean.prototype.fromExcelCell=function fromExcelCell(cell){
     return this.fromString(cell.w);
+};
+TypeStore.type.boolean.prototype.convertXlsxNowCell=function convertXlsxNowCell(cell, findings, address){
+    if(typeof cell.v === 'boolean'){
+        return cell.v;
+    }
+    var text = cell.w.trim().toLowerCase();
+    if(text === ''){
+        return null;
+    }
+    if(TypeStore.options.booleanTexts.true.includes(text)){
+        addFinding(findings, 'boolean-true-from-text', cell, address);
+        return true;
+    }
+    if(TypeStore.options.booleanTexts.false.includes(text)){
+        addFinding(findings, 'boolean-false-from-text', cell, address);
+        return false;
+    }
+    throw findingError('boolean-not-understood', cell);
 };
 TypeStore.type.boolean.prototype.toPlainJson=function toPlainJson(typedValue){
     return typedValue;
@@ -399,6 +598,20 @@ TypeStore.typeNumber.prototype.toExcelValue=function toExcelValue(typedValue){
 TypeStore.typeNumber.prototype.toExcelType=function toExcelType(typedValue){
     return 'n';
 };
+TypeStore.typeNumber.prototype.convertXlsxNowCell=function convertXlsxNowCell(cell, findings, address){
+    if(typeof cell.v === 'number'){
+        return this.fromString(cell.v);
+    }
+    var value = this.fromString(cell.w);
+    if(Number.isNaN(value)){
+        throw findingError('number-not-understood', cell);
+    }
+    if(value != null){
+        addFinding(findings, numberFromTextWarningCode(cell.w), cell, address);
+    }
+    return value;
+};
+TypeStore.typeNumber.prototype.xlsxNowInvalidCode='number-invalid';
 //TypeStore.typeNumber.prototype.getDomFixtures = function getDomFixtures(){
 //    return TypeBase.prototype.getDomFixtures.call(this).concat({tagName:'input', attributes:{type:'number'}});
 //}
@@ -502,6 +715,20 @@ TypeStore.type.decimal.prototype.fromString= function fromString(textWithValue){
 };
 TypeStore.type.decimal.prototype.fromExcelCell=function fromExcelCell(cell){
     return cell.v!=null?(cell.t === 'n')?this.fromString(cell.v):cell.v.replace(/,/g, '.'):null; // eslint-disable-line sonarjs/no-nested-conditional
+};
+TypeStore.type.decimal.prototype.convertXlsxNowCell=function convertXlsxNowCell(cell, findings, address){
+    if(cell.v == null){
+        return null;
+    }
+    if(typeof cell.v === 'number'){
+        return this.fromString(cell.v);
+    }
+    var value = cell.v.replace(/,/g, '.');
+    if(Number.isNaN(Number(value))){
+        throw findingError('number-not-understood', cell);
+    }
+    addFinding(findings, numberFromTextWarningCode(cell.v), cell, address);
+    return value;
 };
 TypeStore.type["ARRAY:text"] = function TypeArrayText(){ TypeBase.apply(this, arguments); };
 TypeStore.type["ARRAY:text"].prototype = Object.create(TypeBase.prototype);
@@ -639,6 +866,33 @@ TypeStore.type.date.prototype.fromExcelCell=function fromExcelCell(cell){
 
     */
     return cell.v!=null?bestGlobals.date.ymd(1899,12,31).add({days: cell.v-(cell.v>60?1:0)}):null;
+};
+TypeStore.type.date.prototype.xlsxNowInvalidCode='date-invalid';
+TypeStore.type.date.prototype.convertXlsxNowCell=function convertXlsxNowCell(cell, findings, address){
+    if(cell.v == null){
+        return null;
+    }
+    if(typeof cell.v === 'string' && isNaN(cell.v)){ // eslint-disable-line unicorn/prefer-number-properties -- the text is converted to a number on purpose
+        try{
+            if(/^\d{3,}-\d{1,2}-\d{1,2}$/.test(cell.v)){
+                var isoDate = bestGlobals.date.iso(cell.v);
+                addFinding(findings, 'date-from-iso-text', cell, address);
+                return isoDate;
+            }
+            var localDate = this.fromLocalString(cell.v);
+            var order = TypeStore.locale.datetime.partsOrder.map(function(partName){ return partName[0]; }).join('');
+            addFinding(findings, 'date-from-'+order+'-text', cell, address);
+            return localDate;
+        }catch(err){
+            err.message+= ' ' + cell.v;
+            throw err;
+        }
+    }
+    if(typeof cell.v === 'string'){
+        addFinding(findings, 'date-from-text-with-serial', cell, address);
+    }
+    // the serial counts the days from 1899-12-31 and counts 1900-02-29, a day that never was
+    return bestGlobals.date.ymd(1899,12,31).add({days: cell.v-(cell.v>60?1:0)});
 };
 TypeStore.type.date.prototype.isValidTypedData=function isValidTypedData(typedData){
     return this.whyTypedDataIsInvalid(typedData)==null;
@@ -793,6 +1047,25 @@ TypeStore.type.interval.prototype.toExcelType=function toExcelType(typedValue){
 TypeStore.type.interval.prototype.fromExcelCell=function fromExcelCell(cell){
     return cell.v!=null?bestGlobals.timeInterval(cell.v*1000*60*60*24).toPlainString():null;
 };
+TypeStore.type.interval.prototype.convertXlsxNowCell=function convertXlsxNowCell(cell, findings, address){
+    if(typeof cell.v === 'number'){
+        return bestGlobals.timeInterval({ms:cell.v*1000*60*60*24}).toPlainString();
+    }
+    var value = this.fromString(cell.w);
+    if(value == null){
+        throw findingError('interval-not-understood', cell);
+    }
+    addFinding(findings, 'interval-from-text', cell, address);
+    return value;
+};
+TypeStore.type.interval.prototype.xlsxNowInvalidCode='interval-invalid';
+// rounded to the millisecond because a fraction of a day rarely is an exact number: 10:20 is 0.4305555...
+function splitSerial(serial){ // eslint-disable-line unicorn/consistent-function-scoping
+    var msPerDay = 1000*60*60*24;
+    var ms = Math.round(serial*msPerDay);
+    var days = Math.floor(ms/msPerDay);
+    return {days:days, ms:ms-days*msPerDay};
+}
 TypeStore.type.timestamp = function TypeTimestamp(){ TypeBase.apply(this, arguments); };
 TypeStore.type.timestamp.prototype = Object.create(TypeBase.prototype);
 TypeStore.type.timestamp.prototype.typeDbPg='timestamp';
@@ -801,6 +1074,21 @@ TypeStore.type.timestamp.prototype.pg_OIDS=[1114/*,1184*/];
 // constructorFunction:new PostgresInterval().constructor,
 TypeStore.type.timestamp.prototype.fromString=function fromString(text){
     return bestGlobals.datetime.iso(text);
+};
+TypeStore.type.timestamp.prototype.xlsxNowInvalidCode='timestamp-invalid';
+TypeStore.type.timestamp.prototype.convertXlsxNowCell=function convertXlsxNowCell(cell, findings, address){
+    if(typeof cell.v !== 'number'){
+        var value = this.fromString(cell.w);
+        addFinding(findings, 'timestamp-from-text', cell, address);
+        return value;
+    }
+    var serial = splitSerial(cell.v);
+    // the serial counts the days from 1899-12-31 and counts 1900-02-29, a day that never was
+    var date = bestGlobals.date.ymd(1899,12,31).add({days: serial.days-(serial.days>60?1:0)});
+    return bestGlobals.datetime.ymdHmsM(
+        date.getFullYear(), date.getMonth()+1, date.getDate(),
+        Math.floor(serial.ms/3600000), Math.floor(serial.ms/60000)%60, Math.floor(serial.ms/1000)%60, serial.ms%1000
+    );
 };
 TypeStore.type.timestamp.prototype.isValidTypedData=function isValidTypedData(object){
     return object===null || object instanceof bestGlobals.Datetime;
@@ -828,6 +1116,27 @@ TypeStore.type.time.prototype.regExp=/^\s*(?:(\d+)(?!\d)\s*(?:h|:|hours?|horas?)
 TypeStore.type.time.prototype.fromString=function fromString(stringWithTime){
     var value = this.toLocalString(stringWithTime);
     if (value.length <1 ) throw new TypeError("NOT time")
+    return value;
+};
+TypeStore.type.time.prototype.xlsxNowInvalidCode='time-invalid';
+TypeStore.type.time.prototype.convertXlsxNowCell=function convertXlsxNowCell(cell, findings, address){
+    var value;
+    if(typeof cell.v !== 'number'){
+        value = this.fromString(cell.w);
+        addFinding(findings, 'time-from-text', cell, address);
+        return value;
+    }
+    var serial = splitSerial(cell.v);
+    var ms = serial.ms;
+    var minutes = Math.floor(ms/60000)%60;
+    var seconds = Math.floor(ms/1000)%60;
+    // the milliseconds are written only when there are some: a time does not hold them, and fromString says so
+    value = this.fromString(
+        Math.floor(ms/3600000)+':'+(minutes<10?'0':'')+minutes+':'+(seconds<10?'0':'')+seconds+(ms%1000?'.'+String(ms%1000).padStart(3,'0'):'')
+    );
+    if(serial.days){
+        addFinding(findings, 'time-from-date-with-time', cell, address);
+    }
     return value;
 };
 TypeStore.type.time.prototype.isValidTypedData=function isValidTypedData(object){
