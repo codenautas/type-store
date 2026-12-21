@@ -20,10 +20,6 @@ function toYmdHmsM(datetime){
     return datetime.toYmdHmsM();
 }
 
-function compareTexts(a, b){
-    return a.localeCompare(b);
-}
-
 function typeAndText(value){
     return [typeof value, String(value)];
 }
@@ -312,9 +308,11 @@ describe("cells of a sheet", function(){
                 discrepances.showAndThrow(TypeStore.findingsHaveErrors(findings), false);
             });
             it('have a description of every code in every language', function(){
-                var codes = Object.keys(TypeStore.findingDefs).sort(compareTexts);
-                discrepances.showAndThrow(Object.keys(TypeStore.i18n.messages.es.findings).sort(compareTexts), codes);
-                discrepances.showAndThrow(Object.keys(TypeStore.i18n.messages.en.findings).sort(compareTexts), codes);
+                Object.keys(TypeStore.i18n.messages).forEach(function(lang){
+                    Object.keys(TypeStore.findingDefs).forEach(function(code){
+                        discrepances.showAndThrow(typeof TypeStore.i18n.messages[lang].findings[code], 'string');
+                    });
+                });
             });
         });
     });

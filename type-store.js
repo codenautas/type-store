@@ -46,32 +46,6 @@ TypeStore.i18n.messages.en={
         false:'no',
         null:''
     },
-    findings:{
-        'text-from-number':'a text was expected and what a number shows was used',
-        'text-from-boolean':'a text was expected and what a boolean shows was used',
-        'number-from-text':'a number was expected and a text with digits was used',
-        'number-from-text-with-dot':'a number was expected and a text with "." as decimal separator was used',
-        'number-from-text-with-comma':'a number was expected and a text with "," as decimal separator was used',
-        'number-not-understood':'a number was expected and the text is not a number',
-        'number-invalid':'a number was expected and the value is not valid for the type of the field',
-        'boolean-true-from-text':'values taken as true',
-        'boolean-false-from-text':'values taken as false',
-        'boolean-not-understood':'a yes or a no was expected and these values are not known',
-        'date-from-iso-text':'a date was expected and a text with an ISO date (yyyy-mm-dd) was used',
-        'date-from-dmy-text':'a date was expected and a text with a dd/mm/yyyy date was used',
-        'date-from-mdy-text':'a date was expected and a text with a mm/dd/yyyy date was used',
-        'date-from-text-with-serial':'a date was expected and a text with the serial number of a date was used',
-        'date-invalid':'a date was expected and the text is not a date',
-        'interval-from-text':'an interval was expected and a text was used',
-        'interval-not-understood':'an interval was expected and the text is not an interval',
-        'interval-invalid':'an interval was expected and the value is not valid',
-        'timestamp-from-text':'a date with its time was expected and a text was used',
-        'timestamp-invalid':'a date with its time was expected and the text is not one',
-        'time-from-text':'a time was expected and a text was used',
-        'time-from-date-with-time':'a time was expected and only the time of a date with its time was used',
-        'time-invalid':'a time was expected and the value is not a time',
-        'value-invalid':'the value is not valid for the type of the field'
-    },
 };
 
 TypeStore.i18n.messages.es={
@@ -79,32 +53,6 @@ TypeStore.i18n.messages.es={
         true:'sí',
         false:'no',
         null:''
-    },
-    findings:{
-        'text-from-number':'se esperaba un texto y se usó lo que muestra un número',
-        'text-from-boolean':'se esperaba un texto y se usó lo que muestra un valor lógico',
-        'number-from-text':'se esperaba un número y se usó un texto con dígitos',
-        'number-from-text-with-dot':'se esperaba un número y se usó un texto con "." como separador decimal',
-        'number-from-text-with-comma':'se esperaba un número y se usó un texto con "," como separador decimal',
-        'number-not-understood':'se esperaba un número y el texto no es un número',
-        'number-invalid':'se esperaba un número y el valor no es válido para el tipo del campo',
-        'boolean-true-from-text':'valores considerados verdaderos',
-        'boolean-false-from-text':'valores considerados falsos',
-        'boolean-not-understood':'se esperaba un sí o un no y estos valores no son conocidos',
-        'date-from-iso-text':'se esperaba una fecha y se usó un texto con una fecha ISO (aaaa-mm-dd)',
-        'date-from-dmy-text':'se esperaba una fecha y se usó un texto con una fecha dd/mm/aaaa',
-        'date-from-mdy-text':'se esperaba una fecha y se usó un texto con una fecha mm/dd/aaaa',
-        'date-from-text-with-serial':'se esperaba una fecha y se usó un texto con el número de serie de una fecha',
-        'date-invalid':'se esperaba una fecha y el texto no es una fecha',
-        'interval-from-text':'se esperaba un intervalo y se usó un texto',
-        'interval-not-understood':'se esperaba un intervalo y el texto no es un intervalo',
-        'interval-invalid':'se esperaba un intervalo y el valor no es válido',
-        'timestamp-from-text':'se esperaba una fecha con hora y se usó un texto',
-        'timestamp-invalid':'se esperaba una fecha con hora y el texto no lo es',
-        'time-from-text':'se esperaba una hora y se usó un texto',
-        'time-from-date-with-time':'se esperaba una hora y se usó solo la hora de una fecha con hora',
-        'time-invalid':'se esperaba una hora y el valor no es una hora',
-        'value-invalid':'el valor no es válido para el tipo del campo'
     },
 };
 
@@ -209,31 +157,185 @@ TypeBase.prototype.fromExcelCell=function fromExcelCell(cell){
     return this.fromString(cell.w);
 };
 TypeStore.findingDefs={
-    'text-from-number':{isError:false},
-    'text-from-boolean':{isError:false},
-    'number-from-text':{isError:false},
-    'number-from-text-with-dot':{isError:false},
-    'number-from-text-with-comma':{isError:false},
-    'number-not-understood':{isError:true},
-    'number-invalid':{isError:true},
-    'boolean-true-from-text':{isError:false, collectValues:true},
-    'boolean-false-from-text':{isError:false, collectValues:true},
-    'boolean-not-understood':{isError:true, collectValues:true},
-    'date-from-iso-text':{isError:false},
-    'date-from-dmy-text':{isError:false},
-    'date-from-mdy-text':{isError:false},
-    'date-from-text-with-serial':{isError:false},
-    'date-invalid':{isError:true},
-    'interval-from-text':{isError:false},
-    'interval-not-understood':{isError:true},
-    'interval-invalid':{isError:true},
-    'timestamp-from-text':{isError:false},
-    'timestamp-invalid':{isError:true},
-    'time-from-text':{isError:false},
-    'time-from-date-with-time':{isError:false},
-    'time-invalid':{isError:true},
-    'value-invalid':{isError:true}
+    'text-from-number':{
+        isError:false,
+        description:{
+            en:'a text was expected and what a number shows was used',
+            es:'se esperaba un texto y se usó lo que muestra un número'
+        }
+    },
+    'text-from-boolean':{
+        isError:false,
+        description:{
+            en:'a text was expected and what a boolean shows was used',
+            es:'se esperaba un texto y se usó lo que muestra un valor lógico'
+        }
+    },
+    'number-from-text':{
+        isError:false,
+        description:{
+            en:'a number was expected and a text with digits was used',
+            es:'se esperaba un número y se usó un texto con dígitos'
+        }
+    },
+    'number-from-text-with-dot':{
+        isError:false,
+        description:{
+            en:'a number was expected and a text with "." as decimal separator was used',
+            es:'se esperaba un número y se usó un texto con "." como separador decimal'
+        }
+    },
+    'number-from-text-with-comma':{
+        isError:false,
+        description:{
+            en:'a number was expected and a text with "," as decimal separator was used',
+            es:'se esperaba un número y se usó un texto con "," como separador decimal'
+        }
+    },
+    'number-not-understood':{
+        isError:true,
+        description:{
+            en:'a number was expected and the text is not a number',
+            es:'se esperaba un número y el texto no es un número'
+        }
+    },
+    'number-invalid':{
+        isError:true,
+        description:{
+            en:'a number was expected and the value is not valid for the type of the field',
+            es:'se esperaba un número y el valor no es válido para el tipo del campo'
+        }
+    },
+    'boolean-true-from-text':{
+        isError:false,
+        collectValues:true,
+        description:{
+            en:'values taken as true',
+            es:'valores considerados verdaderos'
+        }
+    },
+    'boolean-false-from-text':{
+        isError:false,
+        collectValues:true,
+        description:{
+            en:'values taken as false',
+            es:'valores considerados falsos'
+        }
+    },
+    'boolean-not-understood':{
+        isError:true,
+        collectValues:true,
+        description:{
+            en:'a yes or a no was expected and these values are not known',
+            es:'se esperaba un sí o un no y estos valores no son conocidos'
+        }
+    },
+    'date-from-iso-text':{
+        isError:false,
+        description:{
+            en:'a date was expected and a text with an ISO date (yyyy-mm-dd) was used',
+            es:'se esperaba una fecha y se usó un texto con una fecha ISO (aaaa-mm-dd)'
+        }
+    },
+    'date-from-dmy-text':{
+        isError:false,
+        description:{
+            en:'a date was expected and a text with a dd/mm/yyyy date was used',
+            es:'se esperaba una fecha y se usó un texto con una fecha dd/mm/aaaa'
+        }
+    },
+    'date-from-mdy-text':{
+        isError:false,
+        description:{
+            en:'a date was expected and a text with a mm/dd/yyyy date was used',
+            es:'se esperaba una fecha y se usó un texto con una fecha mm/dd/aaaa'
+        }
+    },
+    'date-from-text-with-serial':{
+        isError:false,
+        description:{
+            en:'a date was expected and a text with the serial number of a date was used',
+            es:'se esperaba una fecha y se usó un texto con el número de serie de una fecha'
+        }
+    },
+    'date-invalid':{
+        isError:true,
+        description:{
+            en:'a date was expected and the text is not a date',
+            es:'se esperaba una fecha y el texto no es una fecha'
+        }
+    },
+    'interval-from-text':{
+        isError:false,
+        description:{
+            en:'an interval was expected and a text was used',
+            es:'se esperaba un intervalo y se usó un texto'
+        }
+    },
+    'interval-not-understood':{
+        isError:true,
+        description:{
+            en:'an interval was expected and the text is not an interval',
+            es:'se esperaba un intervalo y el texto no es un intervalo'
+        }
+    },
+    'interval-invalid':{
+        isError:true,
+        description:{
+            en:'an interval was expected and the value is not valid',
+            es:'se esperaba un intervalo y el valor no es válido'
+        }
+    },
+    'timestamp-from-text':{
+        isError:false,
+        description:{
+            en:'a date with its time was expected and a text was used',
+            es:'se esperaba una fecha con hora y se usó un texto'
+        }
+    },
+    'timestamp-invalid':{
+        isError:true,
+        description:{
+            en:'a date with its time was expected and the text is not one',
+            es:'se esperaba una fecha con hora y el texto no lo es'
+        }
+    },
+    'time-from-text':{
+        isError:false,
+        description:{
+            en:'a time was expected and a text was used',
+            es:'se esperaba una hora y se usó un texto'
+        }
+    },
+    'time-from-date-with-time':{
+        isError:false,
+        description:{
+            en:'a time was expected and only the time of a date with its time was used',
+            es:'se esperaba una hora y se usó solo la hora de una fecha con hora'
+        }
+    },
+    'time-invalid':{
+        isError:true,
+        description:{
+            en:'a time was expected and the value is not a time',
+            es:'se esperaba una hora y el valor no es una hora'
+        }
+    },
+    'value-invalid':{
+        isError:true,
+        description:{
+            en:'the value is not valid for the type of the field',
+            es:'el valor no es válido para el tipo del campo'
+        }
+    }
 };
+Object.keys(TypeStore.i18n.messages).forEach(function(lang){
+    var findings = {};
+    Object.keys(TypeStore.findingDefs).forEach(function(code){
+        findings[code] = TypeStore.findingDefs[code].description[lang];
+    });
+    TypeStore.i18n.messages[lang].findings = findings;
+});
 TypeStore.options.maxFindingCases=1;
 TypeStore.options.maxFindingValues=20;
 TypeStore.options.booleanTexts={
