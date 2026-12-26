@@ -21,10 +21,10 @@
   },
   "dependencies": {
     "big.js": "^7.0.1",
-    "best-globals": "^2.2.3",
+    "best-globals": "^2.2.4",
     "js-to-html": "^1.5.4",
-    "json4all": "^1.4.8",
-    "like-ar": "^0.5.7"
+    "json4all": "^1.4.9",
+    "like-ar": "^0.5.9"
   },
   "devDependencies": {
     "eslint-plugin-sonarjs": "^4.2.3",
@@ -32,8 +32,8 @@
     "nyc": "^18.0.0",
     "mocha": "^12.0.3",
     "discrepances": "^0.3.3",
-    "qa-control": "^1.0.1",
-    "require-bro": "^0.4.4",
+    "qa-control": "^1.0.4",
+    "require-bro": "^0.4.5",
     "server4test": "^2.2.0"
   },
   "engines": {
